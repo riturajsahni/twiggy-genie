@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Genie — Twiggy</title><meta name="theme-color" content="#174d3a">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+  <a class="brand" href="/"><span class="logo">t.</span><span>twiggy<span class="brand-dot">.</span></span></a>
+  <p class="section-label">YOUR WORKSPACE</p>
+  <button class="nav active" id="chatNav"><span>✳</span> Genie ordering</button>
+  <button class="nav" id="ordersNav"><span>◷</span> My orders</button>
+  <button class="nav" id="profileNav"><span>⚙</span> Preferences</button>
+  <div class="sidebar-bottom"><div class="profile-chip"><span class="avatar">G</span><div><strong id="sideUser">Guest account</strong><small id="sideCity">Select a city</small></div></div><button class="nav subtle" id="authNav">Sign in / Sign up</button><button class="nav subtle hidden" id="logout">Sign out</button></div>
+</aside>
+<main class="main">
+  <header class="topbar"><div><span class="eyebrow"><span class="status-dot"></span> ONLINE</span><h1>Genie <span class="beta">AI</span></h1></div><button class="location" id="locationBtn">⌖ <span id="cityLabel">Set delivery city</span> <span>⌄</span></button></header>
+  <section id="chatView" class="view chat-view">
+    <div class="conversation" id="conversation">
+      <div class="welcome" id="welcome">
+        <div class="genie-icon">✳</div><p class="eyebrow">YOUR FOOD ASSISTANT</p>
+        <h2>Good food.<br><span>One conversation away.</span></h2>
+        <p class="hero-description">Tell me what you're craving. I'll find meals that fit your taste, budget and dietary preferences.</p>
+        <div class="suggestions">
+          <button class="suggestion" data-prompt="Something spicy and vegetarian under ₹300, no peanuts">🌶️ <span><strong>Spicy &amp; affordable</strong><small>Veg under ₹300, no peanuts</small></span><b>↗</b></button>
+          <button class="suggestion" data-prompt="Get me a light Jain lunch">🥗 <span><strong>Light Jain lunch</strong><small>Find diet-friendly dishes</small></span><b>↗</b></button>
+          <button class="suggestion" data-prompt="Chicken biryani for two">🍛 <span><strong>Dinner for two</strong><small>Chicken biryani</small></span><b>↗</b></button>
+          <button class="suggestion" data-prompt="A dessert under ₹150">🍨 <span><strong>Something sweet</strong><small>Desserts under ₹150</small></span><b>↗</b></button>
+        </div>
+      </div>
+      <div id="messages" aria-live="polite"></div>
+    </div>
+    <div class="composer-wrap"><form id="composer" class="composer"><textarea id="message" rows="1" maxlength="2000" placeholder="What are you craving today?" aria-label="Message Genie" required></textarea><button id="mic" type="button" class="icon-button" title="Voice input" aria-label="Voice input">🎙</button><button class="send" type="submit" id="send" aria-label="Send message">↑</button></form><p class="footnote"><span>⛨</span> Genie checks dietary preferences, cart totals and allergens. Always review before ordering.</p></div>
+  </section>
+  <section id="ordersView" class="view hidden scroll"><div class="panel-title"><h2>My orders</h2><p>Follow every meal from kitchen to doorstep.</p></div><div id="ordersList"></div></section>
+  <section id="profileView" class="view hidden scroll"><div class="panel-title"><h2>Your preferences</h2><p>These restrictions are enforced on every order.</p></div><form id="profileForm" class="profile-form"><label>Delivery city<select name="city"></select></label><label>Address<input name="address" placeholder="Building, street, locality"></label><div class="form-grid"><label>Diet<select name="diet"><option value="veg">Vegetarian</option><option value="jain">Jain</option><option value="eggetarian">Eggetarian</option><option value="nonveg">Non-vegetarian</option></select></label><label>Default budget (₹)<input name="budget" type="number" min="1" max="100000" required></label></div><label>Allergens</label><div id="allergenOptions" class="allergen-options"></div><details><summary>Optional delivery coordinates</summary><div class="form-grid"><label>Latitude<input name="lat" type="number" step="any"></label><label>Longitude<input name="lng" type="number" step="any"></label></div></details><p class="muted">If no coordinates are supplied, delivery ETA uses the demo city centre. Saving preferences clears the existing cart.</p><button class="primary" type="submit">Save preferences</button><p id="profileStatus" role="status"></p></form></section>
+</main>
+<aside class="cart-panel">
+<div class="cart-head"><div><p class="eyebrow">YOUR ORDER</p><h2>Cart <span id="cartCount">0</span></h2></div><button class="icon-button" id="clearCart" title="Clear cart">×</button></div>
+<div id="preferences" class="preferences"><div class="pref-row"><span>Diet</span><strong id="dietDisplay">—</strong></div><div class="pref-row"><span>Budget</span><strong id="budgetDisplay">—</strong></div><div class="pref-row"><span>Allergens</span><strong id="allergenDisplay">—</strong></div></div>
+<div id="cartItems" class="cart-items"><div class="empty"><div class="bag">◫</div><strong>Nothing in your cart yet</strong><p>Ask Genie for a dish and it'll appear here.</p></div></div>
+<div id="tracking" class="tracking hidden"></div>
+<div class="cart-bottom"><div class="total-row"><span>Subtotal</span><strong id="subtotal">₹0</strong></div><div class="total-row small"><span>Delivery fees</span><span>₹0</span></div><div class="total-row total"><span>Total</span><strong id="cartTotal">₹0</strong></div><div class="eta" id="etaLabel">◷ ETA appears with your cart</div><button class="primary" id="checkout" disabled>Review order <span>→</span></button><p class="muted centered">You confirm before we place an order.</p></div>
+</aside>
+</div>
+<dialog id="authDialog"><form id="authForm" method="dialog"><div class="dialog-head"><div class="genie-icon small-icon">✳</div><button class="icon-button" type="button" id="closeDialog">×</button></div><h2 id="authTitle">Welcome to Twiggy</h2><p id="authDescription">Set up a demo profile or sign in to your account.</p><div class="tabs"><button type="button" class="selected" data-mode="demo">Try demo</button><button type="button" data-mode="signup">Sign up</button><button type="button" data-mode="login">Sign in</button></div><div id="credentialFields" class="hidden"><label>Email<input name="email" type="email" autocomplete="email"></label><label>Password<input name="password" type="password" minlength="8" autocomplete="current-password"></label></div><div id="setupFields"><label>City<select name="city"></select></label><div class="form-grid"><label>Diet<select name="diet"><option value="veg">Vegetarian</option><option value="jain">Jain</option><option value="eggetarian">Eggetarian</option><option value="nonveg">Non-vegetarian</option></select></label><label>Budget (₹)<input name="budget" type="number" min="1" max="100000" value="500"></label></div><label>Allergens (comma separated)<input name="allergens" placeholder="peanut, dairy, gluten"></label><label>Delivery address<input name="address" placeholder="Optional for the demo"></label></div><p id="authError" class="error" role="alert"></p><button class="primary" type="submit" id="authSubmit">Start ordering</button></form></dialog>
+<script src="/static/app.js" defer></script>
+</body></html>

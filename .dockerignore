@@ -1,0 +1,12 @@
+.git
+runtime
+.venv
+__pycache__
+*.pyc
+.env
+tests
+scripts
+eval-results.json
+.env.*
+*.pem
+*.key

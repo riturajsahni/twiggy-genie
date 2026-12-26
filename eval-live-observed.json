@@ -1,0 +1,19 @@
+{
+  "provenance": "Project owner's terminal output, before the final reliability patch; summary only. Not a rerun of the current version.",
+  "provider": "Groq",
+  "model": "openai/gpt-oss-20b",
+  "cases": 40,
+  "successes": 35,
+  "task_success_pct": 87.5,
+  "constraint_violations": 0,
+  "average_tool_calls": 4.35,
+  "average_latency_ms": 280.6,
+  "total_cost_usd": null,
+  "llm_calls": 34,
+  "llm_successes": 9,
+  "llm_fallbacks": 25,
+  "input_tokens": 6754,
+  "output_tokens": 1436,
+  "mode": "hybrid LLM planner",
+  "note": "The final version adds diagnostic reasons, pacing, and cooldowns; a fresh live evaluation is needed."
+}
